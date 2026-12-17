@@ -1,0 +1,51 @@
+[package]
+name = "pqc-stark"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+description = "Plonky3 STARK authorization proofs and ML-KEM sealed records (research candidate)"
+license = "Apache-2.0"
+repository = "https://github.com/0x307/pqc-stark"
+homepage = "https://0x307.com/crates"
+documentation = "https://docs.rs/pqc-stark"
+readme = "README.md"
+keywords = ["post-quantum", "stark", "zero-knowledge", "plonky3", "ml-kem"]
+categories = ["cryptography"]
+
+[workspace]
+
+[features]
+default = ["prover"]
+prover = ["dep:rand", "dep:rand08"]
+
+[dependencies]
+pqc-kem = { version = "0.4.0", path = "../pqc-kem", default-features = false, features = ["std", "ml-kem"] }
+pqc-certs = { version = "0.3.0", path = "../pqc-certs", default-features = false, features = ["std"] }
+pqc-sig = { version = "0.6.0", path = "../pqc-sig", default-features = false, features = ["std", "ml-dsa", "slh-dsa"] }
+chacha20poly1305 = "0.10"
+rand08 = { package = "rand", version = "0.8", optional = true }
+serde_json = "1"
+hex = "0.4"
+p3-air = "=0.5.2"
+p3-baby-bear = "=0.5.2"
+p3-challenger = "=0.5.2"
+p3-commit = "=0.5.2"
+p3-dft = "=0.5.2"
+p3-field = "=0.5.2"
+p3-fri = "=0.5.2"
+p3-keccak = "=0.5.2"
+p3-matrix = "=0.5.2"
+p3-merkle-tree = "=0.5.2"
+p3-poseidon2-air = "=0.5.2"
+p3-symmetric = "=0.5.2"
+p3-uni-stark = "=0.5.2"
+postcard = { version = "1", features = ["alloc"] }
+rand = { version = "0.10", features = ["sys_rng"], optional = true }
+rand_chacha = { version = "0.10", default-features = false }
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+sha3 = "0.10"
+zeroize = { version = "1", features = ["derive"] }
+
+[profile.dev.package."*"]
+opt-level = 2
